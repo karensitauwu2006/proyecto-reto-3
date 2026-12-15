@@ -4,6 +4,7 @@ PIEZAS_FILE = "piezas.json"
 
 
 def fn_leer_datos_list():
+    """lee el json y devuelve la lista de piezas (o None si algo falla)"""
     # intento leer el archivo json de las piezas
     try:
         # abro el archivo en modo lectura
