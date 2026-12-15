@@ -1,8 +1,32 @@
 import json
 
+PIEZAS_FILE = "piezas.json"
+
 
 def fn_leer_datos_list():
-    pass
+    # intento leer el archivo json de las piezas
+    try:
+        # abro el archivo en modo lectura
+        with open(PIEZAS_FILE, "r", encoding="utf-8") as f:
+            datos = json.load(f)
+            # compruebo que lo que hay dentro es una lista
+            if isinstance(datos, list):
+                return datos
+            print("El JSON debe contener una lista.")
+
+    # si no existe el archivo, devuelvo una lista vacía para empezar de cero
+    except FileNotFoundError:
+        print("El archivo no existe. Se creará uno nuevo.")
+        return []
+    # si el json está mal escrito
+    except json.JSONDecodeError:
+        print("El archivo JSON está corrupto.")
+    # cualquier otro error al leer el archivo
+    except OSError as e:
+        print("Error leyendo el archivo:", e)
+
+    # si algo ha fallado devuelvo None
+    return None
 
 
 def fn_guardar_datos_bool(piezas):
