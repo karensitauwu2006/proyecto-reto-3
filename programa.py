@@ -14,8 +14,26 @@ def fn_buscar_id_dict(piezas, id_pieza):
 
 
 def fn_anadir_pieza_none(piezas):
-    pass
-
+    id_pieza = input("ID de la pieza: ").strip()
+    for pieza in piezas:
+        if str(pieza["id"]).lower() == id_pieza.lower():
+            print("Ya existe una pieza con ese ID")
+            return
+    nombre = input("Nombre de la pieza: ").strip()
+    try:
+        cantidad = int(input("Cantidad: "))
+        precio = float(input("Precio: "))
+    except ValueError:
+        print("Error: la cantidad y el precio deben ser numeros")
+        return
+    nueva_pieza = {
+        "id": id_pieza,
+        "nombre": nombre,
+        "cantidad": cantidad,
+        "precio": precio,
+    }
+    piezas.append(nueva_pieza)
+    print("Pieza añadida correctamente")
 
 def fn_mostrar_pieza_none(pieza):
     pass
