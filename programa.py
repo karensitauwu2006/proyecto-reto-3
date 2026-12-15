@@ -36,8 +36,16 @@ def fn_anadir_pieza_none(piezas):
     print("Pieza añadida correctamente")
 
 def fn_mostrar_pieza_none(pieza):
-    pass
+    if not pieza:
+        print("No hay datos de la pieza")
+        return
 
+    print("------------------------")
+    print(f"ID: {pieza['id']}")
+    print(f"Nombre: {pieza['nombre']}")
+    print(f"Cantidad: {pieza['cantidad']}")
+    print(f"Precio: {pieza['precio']} €")
+    print("------------------------")
 
 def fn_buscar_pieza_none(piezas):
     pass
