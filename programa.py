@@ -43,7 +43,13 @@ def fn_guardar_datos_bool(piezas):
 
 
 def fn_buscar_id_dict(piezas, id_pieza):
-    pass
+    # recorro todas las piezas una por una
+    for pieza in piezas:
+        # si el id de la pieza coincide con el que busco, la devuelvo
+        if pieza.get("id") == id_pieza:
+            return pieza
+    # si no la encuentro devuelvo None
+    return None
 
 
 def fn_anadir_pieza_none(piezas):
