@@ -30,7 +30,16 @@ def fn_leer_datos_list():
 
 
 def fn_guardar_datos_bool(piezas):
-    pass
+    try:
+        # abro el archivo en modo escritura (se borra lo que había y se guarda lo nuevo)
+        with open(PIEZAS_FILE, "w", encoding="utf-8") as f:
+            # indent=4 para que quede ordenado y ensure_ascii=False para que salgan bien las tildes
+            json.dump(piezas, f, indent=4, ensure_ascii=False)
+        print("Información guardada.")
+        return True
+    except OSError as e:
+        print("Error guardando los datos:", e)
+        return False
 
 
 def fn_buscar_id_dict(piezas, id_pieza):
