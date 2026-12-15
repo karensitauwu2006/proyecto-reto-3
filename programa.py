@@ -31,6 +31,7 @@ def fn_leer_datos_list():
 
 
 def fn_guardar_datos_bool(piezas):
+    """guarda las piezas en el json y devuelve True si ha ido bien"""
     try:
         # abro el archivo en modo escritura (se borra lo que había y se guarda lo nuevo)
         with open(PIEZAS_FILE, "w", encoding="utf-8") as f:
