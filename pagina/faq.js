@@ -116,3 +116,14 @@ preguntas.forEach(([pregunta, respuesta]) => {
   details.append(summary, p);
   faq.appendChild(details);
 });
+
+// meter el link desde aqui para que aparezca justo debajo de todas las preguntas
+let repo_link = document.createElement("a");
+repo_link.href = "https://github.com/karensitauwu2006/proyecto-reto-3.git";
+repo_link.textContent = "link al repo";
+repo_link.style.color = "white";
+repo_link.style.textDecoration = "none";
+repo_link.style.background = "#2229";
+repo_link.style.padding = "10px 30px";
+repo_link.style.marginRight = "665px";
+faq.appendChild(repo_link);
