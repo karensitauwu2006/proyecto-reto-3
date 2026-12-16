@@ -88,7 +88,33 @@ def fn_mostrar_piezas_none(piezas):
 
 
 def fn_borrar_pieza_none(piezas):
-    pass
+    """
+    Elimina una pieza de la lista mediante su identificador.
+
+    Solicita el ID de la pieza, comprueba su existencia y pide
+    confirmación al usuario antes de eliminarla. Si la pieza no
+    existe o el usuario cancela la operación, muestra un mensaje
+    informativo.
+
+    Args:
+        piezas (list): Lista de piezas registradas.
+
+    Returns:
+        None
+    """
+    id_pieza = input("ID de la pieza: ").strip().upper()
+
+    pieza = fn_buscar_id_dict(piezas, id_pieza)
+
+    if pieza is None:
+        print("La pieza no existe.")
+        return
+
+    if input("¿Eliminar " + pieza["nombre"] + "? (s/n): ").lower() == "s":
+        piezas.remove(pieza)
+        print("Pieza eliminada.")
+    else:
+        print("Operación cancelada.")
 
 
 def fn_editar_pieza_none(piezas):
