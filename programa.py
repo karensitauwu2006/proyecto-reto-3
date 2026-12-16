@@ -68,7 +68,23 @@ def fn_buscar_pieza_none(piezas):
 
 
 def fn_mostrar_piezas_none(piezas):
-    pass
+    """
+    Muestra por pantalla todas las piezas registradas.
+
+    Si no hay piezas registradas, muestra un mensaje informativo.
+
+    Args:
+        piezas (list): Lista de piezas que se desean mostrar.
+
+    Returns:
+        None
+    """
+    if not piezas:
+        print("No hay piezas registradas.")
+
+    for pieza in piezas:
+        fn_mostrar_pieza_none(pieza)
+
 
 
 def fn_borrar_pieza_none(piezas):
