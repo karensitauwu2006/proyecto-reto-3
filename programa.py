@@ -80,15 +80,107 @@ def fn_editar_pieza_none(piezas):
 
 
 def fn_resumen_produccion_none(piezas):
-    pass
+    aptas = set()
+    marcadas = set()
+    todas = set()
+    operadores = {}
+
+    for pieza in piezas:
+        todas.add(pieza["id"])
+
+        if pieza["calidad"]["aptitud"] == "apta":
+            aptas.add(pieza["id"])
+
+        if pieza["calidad"]["marcaje"] == "correcto":
+            marcadas.add(pieza["id"])
+
+        operador = pieza["produccion"]["operador"]
+        operadores[operador] = operadores.get(operador, 0) + 1
+
+    correctas = aptas.intersection(marcadas)
+    pendientes = todas.difference(correctas)
+
+    print("Total de piezas:", len(todas))
+    print("Piezas que superan ambos controles:", len(correctas))
+    print("Piezas que no superan ambos controles:", len(pendientes))
+
+    for operador, cantidad in operadores.items():
+        print(operador, ":", cantidad, "piezas")
+
 
 
 def fn_exportar_informe_none(piezas):
-    pass
+    try:
+        with open("informe.txt", "w", encoding="utf-8") as f:
+            f.write("KBYTE SL - INFORME DE PRODUCCIÓN\n")
+            f.write(f"Total de piezas: {len(piezas)}\n")
+
+            for pieza in piezas:
+                f.write("--------------------------------\n")
+                f.write(f"ID: {pieza['id']}\n")
+                f.write(f"Nombre: {pieza['nombre']}\n")
+                f.write(f"Proceso: {pieza['proceso']}\n")
+                f.write("Calidad:\n")
+
+                for clave, valor in pieza["calidad"].items():
+                    f.write(f"  {clave}: {valor}\n")
+
+                f.write("Producción:\n")
+
+                for clave, valor in pieza["produccion"].items():
+                    f.write(f"  {clave}: {valor}\n")
+
+                f.write("Estación:\n")
+
+                for clave, valor in pieza["estacion"].items():
+                    f.write(f"  {clave}: {valor}\n")
+
+            f.write("--------------------------------\n")
+
+        print("Informe guardado en informe.txt.")
+
+    except OSError as e:
+        print("Error al exportar el informe:", e)
+
 
 
 def fn_cuestionario_none():
-    pass
+      preguntas = [
+        {
+            "pregunta": "¿Debe ser único el ID de una pieza?",
+            "respuesta": "s",
+            "explicacion": "El ID identifica una pieza concreta.",
+        },
+        {
+            "pregunta": "¿Puede estar operativa una estación fuera de línea?",
+            "respuesta": "n",
+            "explicacion": "Una estación fuera de línea no está operativa.",
+        },
+        {
+            "pregunta": "¿Se debe registrar el operador?",
+            "respuesta": "s",
+            "explicacion": "Sirve para conocer quién realizó el registro.",
+        },
+    ]
+
+aciertos = 0
+
+for pregunta in preguntas:
+        print(pregunta["pregunta"])
+        respuesta = input("(s/n): ").lower()
+
+        while respuesta not in ["s", "n"]:
+            respuesta = input("Introduce s o n: ").lower()
+
+        if respuesta == pregunta["respuesta"]:
+            print("Correcto.")
+            aciertos += 1
+        else:
+            print("Incorrecto.", pregunta["explicacion"])
+
+nota = aciertos * 10 / len(preguntas)
+print("Nota final:", round(nota, 2))
+
 
 
 archivo_leido_list = fn_leer_datos_list()
