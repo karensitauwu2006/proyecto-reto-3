@@ -38,6 +38,7 @@ def fn_editar_pieza_none(piezas):
 
 
 def fn_resumen_produccion_none(piezas):
+    """muestra un resumen de producción y control de calidad de las piezas"""
     aptas = set()
     marcadas = set()
     todas = set()
