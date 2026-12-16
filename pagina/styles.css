@@ -1,0 +1,219 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: grey;
+}
+
+header {
+  margin: 20px;
+  padding: 20px 0;
+  background: #2229;
+}
+
+header ul {
+  list-style-type: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+}
+
+header li {
+  padding: 10px 20px;
+  background: #2229;
+}
+
+header a {
+  color: white;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+header a:hover {
+  color: black;
+}
+
+.info {
+  margin: 50px 20px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #2229;
+  padding: 30px;
+}
+
+.info > h1 {
+  margin-bottom: 30px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.integrantes {
+  list-style-type: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* animation.html */
+
+main {
+  margin-top: 100px;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+
+.actions {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+main button {
+  margin-top: 20px;
+  padding: 10px 30px;
+  font-size: 18px;
+  border: none;
+  background: #2229;
+  color: white;
+  cursor: pointer;
+}
+
+/* faq.html */
+
+.faq details {
+  width: 100%;
+  max-width: 800px;
+  background: #2229;
+  margin-bottom: 15px;
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  font-size: 25px;
+}
+
+.faq details[open] summary::after {
+  content: "−";
+}
+
+.faq summary:hover {
+  background: #2229;
+}
+
+.faq details p {
+  padding: 20px;
+  line-height: 1.5;
+  border-top: 1px solid grey;
+}
+
+/* Form */
+
+.form form {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form .name-row {
+  display: flex;
+  gap: 30px;
+}
+
+.form .name-row .row {
+  flex: 1;
+  min-width: 0;
+}
+
+.form .row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form input,
+.form select,
+.form textarea {
+  width: 100%;
+  border: none;
+  padding: 10px;
+  background-color: #2229;
+  color: white;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.form select {
+  cursor: pointer;
+}
+
+.form select option {
+  background: #333;
+  color: white;
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.form .actions {
+  justify-content: center;
+}
+
+.form button {
+  padding: 10px 30px;
+  font-size: 18px;
+  border: none;
+  background: #2229;
+  color: white;
+  cursor: pointer;
+}
+
+.form button:hover {
+  background: #222;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  header ul {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .form .name-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .info {
+    padding: 20px;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+}
