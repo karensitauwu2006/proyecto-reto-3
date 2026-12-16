@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="anim_xabi.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="animation.html">Empresa</a></li>
+          <li>
+            <a
+              href="faq.html
+            "
+              >FAQ</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <canvas id="canvas" width="750" height="200"></canvas>
+      <canvas id="canvas2" width="750" height="200"></canvas>
+
+      <!-- anim xabi -->
+      <div class="box">
+        <div class="circulo"></div>
+        <div class="circulo" style="background: blue"></div>
+        <div class="circulo" style="background: green"></div>
+        <div class="suelo"></div>
+      </div>
+      <div class="actions">
+        <button id="start">start</button>
+        <button id="stop">stop</button>
+      </div>
+    </main>
+
+    <script>
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d");
+      let start_btn = document.querySelector("#start");
+      let stop_btn = document.querySelector("#stop");
+      let box = document.querySelector(".box");
+
+      // by default none so it does not show
+      box.style.display = "none";
+
+      let x = 0;
+      let cart_x = 140;
+
+      // machines pos
+      const machines = [330, 530];
+
+      // machine index
+      let station = 0;
+      let stop_start = null;
+      let piston = 0;
+      let animation_id = null;
+
+      const duration = 1500;
+
+      function draw_belt() {
+        ctx.fillStyle = "#252525";
+        ctx.fillRect(140, 145, 600, 35);
+
+        ctx.fillStyle = "#333";
+
+        // left face
+        ctx.beginPath();
+        ctx.moveTo(70, 70);
+        ctx.lineTo(140, 145);
+        ctx.lineTo(140, 180);
+        ctx.lineTo(70, 105);
+        ctx.closePath();
+        ctx.fill();
+
+        // top face
+        ctx.beginPath();
+        ctx.moveTo(70, 70);
+        ctx.lineTo(670, 70);
+        ctx.lineTo(740, 145);
+        ctx.lineTo(140, 145);
+        ctx.closePath();
+
+        ctx.fillStyle = "#555";
+        ctx.fill();
+
+        // keep the moving stripes inside the belt
+        ctx.save();
+        ctx.clip();
+
+        ctx.strokeStyle = "#888";
+        ctx.lineWidth = 5;
+
+        // draw stripes
+        // it uses the x var cause is the displacement  var
+        for (let i = -40; i <= 600; i += 40) {
+          ctx.beginPath();
+          ctx.moveTo(70 + i + x, 70);
+          ctx.lineTo(140 + i + x, 145);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      function draw_cart(cart_draw_pos) {
+        ctx.fillStyle = "#d99b25";
+        ctx.fillRect(cart_draw_pos - 22, 90, 44, 25);
+
+        ctx.fillStyle = "#111";
+
+        // wheels
+        ctx.beginPath();
+        ctx.arc(cart_draw_pos - 13, 120, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(cart_draw_pos + 13, 120, 7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function draw_machine(machine_pos, piston) {
+        // machine arm
+        ctx.fillStyle = "#343a40";
+        ctx.fillRect(machine_pos - 40, 15, 20, 70);
+
+        // machine top arm
+        ctx.fillStyle = "#64748b";
+        ctx.fillRect(machine_pos - 40, 15, 60, 25);
+
+        // machine piston bar
+        ctx.fillStyle = "#aaa";
+        ctx.fillRect(machine_pos - 5, 40, 10, 25 + piston);
+
+        // machine piston
+        ctx.fillStyle = "#333";
+        ctx.fillRect(machine_pos - 15, 65 + piston, 30, 5);
+      }
+
+      function update_cart(time) {
+        if (stop_start === null) {
+          cart_x += 2;
+
+          if (station < machines.length && cart_x >= machines[station]) {
+            cart_x = machines[station];
+            stop_start = time;
+          }
+        } else {
+          let elapsed = time - stop_start;
+
+          if (elapsed < duration) {
+            let progress = elapsed / duration;
+
+            // move the piston down and back up
+            piston = Math.sin(progress * Math.PI) * 20;
+          } else {
+            piston = 0;
+            stop_start = null;
+            station++;
+          }
+        }
+
+        if (cart_x >= 660) {
+          // reset
+          cart_x = 140;
+          station = 0;
+        }
+      }
+
+      function animate(time) {
+        // everytime
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        draw_belt();
+        update_cart(time);
+
+        for (let i = 0; i < machines.length; i++) {
+          draw_machine(machines[i], i === station ? piston : 0);
+        }
+
+        draw_cart(cart_x);
+
+        if (stop_start === null) {
+          x = (x + 2) % 40;
+        }
+
+        // ares anim
+        animar();
+
+        animation_id = requestAnimationFrame(animate);
+      }
+
+      start_btn.addEventListener("click", () => {
+        animation_id = requestAnimationFrame(animate);
+        start_btn.disabled = true;
+        box.style.display = "block";
+      });
+
+      stop_btn.addEventListener("click", () => {
+        cancelAnimationFrame(animation_id);
+        start_btn.disabled = false;
+        box.style.display = "none";
+      });
+
+      // ares anim
+      const canvas2 = document.getElementById("canvas2");
+      const ctx2 = canvas2.getContext("2d");
+
+      let piezas = [0, 200, 400];
+
+      function animar() {
+        ctx2.clearRect(0, 0, 1000, 200);
+
+        ctx2.fillStyle = "black";
+        ctx2.fillRect(0, 150, 600, 30);
+
+        ctx2.fillStyle = "red";
+
+        for (let i = 0; i < piezas.length; i++) {
+          piezas[i] = piezas[i] + 2;
+
+          if (piezas[i] > 600) piezas[i] = -40;
+
+          ctx2.fillRect(piezas[i], 110, 40, 40);
+        }
+      }
+    </script>
+  </body>
+</html>
+
