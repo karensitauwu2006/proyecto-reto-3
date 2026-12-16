@@ -68,15 +68,160 @@ def fn_buscar_pieza_none(piezas):
 
 
 def fn_mostrar_piezas_none(piezas):
-    pass
+    """
+    Muestra por pantalla todas las piezas registradas.
+
+    Si no hay piezas registradas, muestra un mensaje informativo.
+
+    Args:
+        piezas (list): Lista de piezas que se desean mostrar.
+
+    Returns:
+        None
+    """
+    if not piezas:
+        print("No hay piezas registradas.")
+
+    for pieza in piezas:
+        fn_mostrar_pieza_none(pieza)
+
 
 
 def fn_borrar_pieza_none(piezas):
-    pass
+    """
+    Elimina una pieza de la lista mediante su identificador.
+
+    Solicita el ID de la pieza, comprueba su existencia y pide
+    confirmación al usuario antes de eliminarla. Si la pieza no
+    existe o el usuario cancela la operación, muestra un mensaje
+    informativo.
+
+    Args:
+        piezas (list): Lista de piezas registradas.
+
+    Returns:
+        None
+    """
+    id_pieza = input("ID de la pieza: ").strip().upper()
+
+    pieza = fn_buscar_id_dict(piezas, id_pieza)
+
+    if pieza is None:
+        print("La pieza no existe.")
+        return
+
+    if input("¿Eliminar " + pieza["nombre"] + "? (s/n): ").lower() == "s":
+        piezas.remove(pieza)
+        print("Pieza eliminada.")
+    else:
+        print("Operación cancelada.")
 
 
 def fn_editar_pieza_none(piezas):
-    pass
+    """
+    Elimina una pieza de la lista mediante su identificador.
+
+    Solicita el ID de la pieza, comprueba su existencia y pide
+    confirmación al usuario antes de eliminarla. Si la pieza no
+    existe o el usuario cancela la operación, muestra un mensaje
+    informativo.
+
+    Args:
+        piezas (list): Lista de piezas registradas.
+
+    Returns:
+        None
+    """
+    id_pieza = input("ID de la pieza: ").strip().upper()
+    pieza = fn_buscar_id_dict(piezas, id_pieza)
+
+    if pieza is None:
+        print("La pieza no existe.")
+        return
+
+    fn_mostrar_pieza_none(pieza)
+
+    print("1. Nombre y proceso")
+    print("2. Calidad")
+    print("3. Producción")
+    print("4. Estación")
+
+    opcion = input("¿Qué deseas editar?: ")
+
+    match opcion:
+        case "1":
+            nombre = input("Nuevo nombre: ").strip()
+            proceso = input("Nuevo proceso: ").strip()
+
+            if "" in [nombre, proceso]:
+                print("No puede haber campos vacíos.")
+                return
+
+            pieza["nombre"] = nombre
+            pieza["proceso"] = proceso
+
+        case "2":
+            try:
+                peso = int(input("Nuevo peso en gramos: "))
+            except ValueError:
+                print("Introduce un número entero.")
+                return
+
+            aptitud = input("Aptitud (apta/no apta): ").lower()
+            marcaje = input("Marcaje (correcto/incorrecto): ").lower()
+
+            if (
+                peso <= 0
+                or aptitud not in ["apta", "no apta"]
+                or marcaje not in ["correcto", "incorrecto"]
+            ):
+                print("Datos de calidad incorrectos.")
+                return
+
+            pieza["calidad"] = {
+                "peso_g": peso,
+                "aptitud": aptitud,
+                "marcaje": marcaje
+            }
+
+        case "3":
+            fecha = input("Nueva fecha: ").strip()
+            hora = input("Nueva hora: ").strip()
+            operador = input("Nuevo operador: ").strip()
+
+            if "" in [fecha, hora, operador]:
+                print("No puede haber campos vacíos.")
+                return
+
+            pieza["produccion"] = {
+                "fecha": fecha,
+                "hora": hora,
+                "operador": operador
+            }
+
+        case "4":
+            nombre = input("Nueva estación: ").strip()
+            estado = input("Estado (operativa/precaria/fuera de línea): ").lower()
+
+            if nombre == "" or estado not in [
+                "operativa",
+                "precaria",
+                "fuera de línea",
+            ]:
+                print("Datos de estación incorrectos.")
+                return
+
+            pieza["estacion"] = {
+                "nombre": nombre,
+                "estado": estado
+            }
+
+        case _:
+            print("Opción incorrecta.")
+            return
+
+    print("Pieza modificada correctamente.")
+
 
 
 def fn_resumen_produccion_none(piezas):
