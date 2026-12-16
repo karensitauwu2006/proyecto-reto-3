@@ -103,7 +103,7 @@ def fn_exportar_informe_none(piezas):
 
 
 def fn_cuestionario_none():
-      preguntas = [
+    preguntas = [
         {
             "pregunta": "¿Debe ser único el ID de una pieza?",
             "respuesta": "s",
@@ -121,9 +121,9 @@ def fn_cuestionario_none():
         },
     ]
 
-aciertos = 0
+    aciertos = 0
 
-for pregunta in preguntas:
+    for pregunta in preguntas:
         print(pregunta["pregunta"])
         respuesta = input("(s/n): ").lower()
 
@@ -136,8 +136,8 @@ for pregunta in preguntas:
         else:
             print("Incorrecto.", pregunta["explicacion"])
 
-nota = aciertos * 10 / len(preguntas)
-print("Nota final:", round(nota, 2))
+    nota = aciertos * 10 / len(preguntas)
+    print("Nota final:", round(nota, 2))
 
 
 
