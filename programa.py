@@ -56,18 +56,24 @@ def fn_BuscarId_dict(piezas_list, id_pieza_str):
 
 
 def fn_AnadirPieza_none(piezas_list):
+    """pide los datos de una nueva pieza y la guarda en la lista"""
+    # pido el id de la pieza y quito espacios sobrantes
     id_pieza_str = input("ID de la pieza: ").strip()
+    # recorro las piezas para comprobar que no exista ese id
     for pieza_dict in piezas_list:
         if str(pieza_dict["id"]).lower() == id_pieza_str.lower():
             print("Ya existe una pieza con ese ID")
             return
+    # pido el nombre de la pieza
     nombre_str = input("Nombre de la pieza: ").strip()
+     # intento convertir cantidad y precio a numeros
     try:
         cantidad_int = int(input("Cantidad: "))
         precio_float = float(input("Precio: "))
     except ValueError:
         print("Error: la cantidad y el precio deben ser numeros")
         return
+    # creo el diccionario de la pieza y lo meto en la lista
     nueva_pieza_dict = {
         "id": id_pieza_str,
         "nombre": nombre_str,
@@ -79,10 +85,12 @@ def fn_AnadirPieza_none(piezas_list):
 
 
 def fn_MostrarPieza_none(pieza_dict):
+    """muestra por pantalla los datos de una pieza"""
     if not pieza_dict:
         print("No hay datos de la pieza")
         return
 
+     # imprimo los campos de la pieza de forma ordenada
     print("------------------------")
     print(f"ID: {pieza_dict['id']}")
     print(f"Nombre: {pieza_dict['nombre']}")
@@ -92,10 +100,13 @@ def fn_MostrarPieza_none(pieza_dict):
 
 
 def fn_BuscarPieza_none(piezas_list):
+    """busca piezas por id o por nombre y las muestra por pantalla"""
+    # si no hay piezas en la lista aviso y salgo
     if not piezas_list:
         print("No hay piezas registradas")
         return
 
+    # pido el texto a buscar en minusculas y preparo el indicador
     buscar_str = input("Introduce el ID o nombre a buscar: ").strip().lower()
     encontrada_bool = False
 
@@ -103,7 +114,7 @@ def fn_BuscarPieza_none(piezas_list):
         if str(pieza_dict["id"]).lower() == buscar_str or buscar_str in pieza_dict["nombre"].lower():
             fn_MostrarPieza_none(pieza_dict)
             encontrada_bool = True
-
+    # si no ha coincidido ninguna pieza muestro el aviso
     if not encontrada_bool:
         print("No se ha encontrado ninguna pieza")
 
