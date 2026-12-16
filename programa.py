@@ -103,7 +103,42 @@ def fn_exportar_informe_none(piezas):
 
 
 def fn_cuestionario_none():
-    pass
+      preguntas = [
+        {
+            "pregunta": "¿Debe ser único el ID de una pieza?",
+            "respuesta": "s",
+            "explicacion": "El ID identifica una pieza concreta.",
+        },
+        {
+            "pregunta": "¿Puede estar operativa una estación fuera de línea?",
+            "respuesta": "n",
+            "explicacion": "Una estación fuera de línea no está operativa.",
+        },
+        {
+            "pregunta": "¿Se debe registrar el operador?",
+            "respuesta": "s",
+            "explicacion": "Sirve para conocer quién realizó el registro.",
+        },
+    ]
+
+aciertos = 0
+
+for pregunta in preguntas:
+        print(pregunta["pregunta"])
+        respuesta = input("(s/n): ").lower()
+
+        while respuesta not in ["s", "n"]:
+            respuesta = input("Introduce s o n: ").lower()
+
+        if respuesta == pregunta["respuesta"]:
+            print("Correcto.")
+            aciertos += 1
+        else:
+            print("Incorrecto.", pregunta["explicacion"])
+
+nota = aciertos * 10 / len(preguntas)
+print("Nota final:", round(nota, 2))
+
 
 
 archivo_leido_list = fn_leer_datos_list()
