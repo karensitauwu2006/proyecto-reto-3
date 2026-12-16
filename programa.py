@@ -80,6 +80,7 @@ def fn_editar_pieza_none(piezas):
 
 
 def fn_resumen_produccion_none(piezas):
+    """muestra un resumen de producción y control de calidad de las piezas"""
     aptas = set()
     marcadas = set()
     todas = set()
@@ -110,6 +111,7 @@ def fn_resumen_produccion_none(piezas):
 
 
 def fn_exportar_informe_none(piezas):
+    """exporta un informe detallado de las piezas al archivo informe.txt"""
     try:
         with open("informe.txt", "w", encoding="utf-8") as f:
             f.write("KBYTE SL - INFORME DE PRODUCCIÓN\n")
@@ -145,7 +147,8 @@ def fn_exportar_informe_none(piezas):
 
 
 def fn_cuestionario_none():
-      preguntas = [
+    """ejecuta un cuestionario sobre el control de piezas y muestra la nota final"""
+    preguntas = [
         {
             "pregunta": "¿Debe ser único el ID de una pieza?",
             "respuesta": "s",
@@ -163,9 +166,9 @@ def fn_cuestionario_none():
         },
     ]
 
-aciertos = 0
+    aciertos = 0
 
-for pregunta in preguntas:
+    for pregunta in preguntas:
         print(pregunta["pregunta"])
         respuesta = input("(s/n): ").lower()
 
@@ -178,8 +181,8 @@ for pregunta in preguntas:
         else:
             print("Incorrecto.", pregunta["explicacion"])
 
-nota = aciertos * 10 / len(preguntas)
-print("Nota final:", round(nota, 2))
+    nota = aciertos * 10 / len(preguntas)
+    print("Nota final:", round(nota, 2))
 
 
 
