@@ -48,8 +48,20 @@ def fn_mostrar_pieza_none(pieza):
     print("------------------------")
 
 def fn_buscar_pieza_none(piezas):
-    pass
+    if not piezas:
+        print("No hay piezas registradas")
+        return
 
+    buscar = input("Introduce el ID o nombre a buscar: ").strip().lower()
+    encontrada = False
+
+    for pieza in piezas:
+        if str(pieza["id"]).lower() == buscar or buscar in pieza["nombre"].lower():
+            fn_mostrar_pieza_none(pieza)
+            encontrada = True
+
+    if not encontrada:
+        print("No se ha encontrado ninguna pieza")
 
 def fn_mostrar_piezas_none(piezas):
     pass
