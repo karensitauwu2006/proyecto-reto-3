@@ -68,7 +68,38 @@ def fn_resumen_produccion_none(piezas):
 
 
 def fn_exportar_informe_none(piezas):
-    pass
+    try:
+        with open("informe.txt", "w", encoding="utf-8") as f:
+            f.write("KBYTE SL - INFORME DE PRODUCCIÓN\n")
+            f.write(f"Total de piezas: {len(piezas)}\n")
+
+            for pieza in piezas:
+                f.write("--------------------------------\n")
+                f.write(f"ID: {pieza['id']}\n")
+                f.write(f"Nombre: {pieza['nombre']}\n")
+                f.write(f"Proceso: {pieza['proceso']}\n")
+                f.write("Calidad:\n")
+
+                for clave, valor in pieza["calidad"].items():
+                    f.write(f"  {clave}: {valor}\n")
+
+                f.write("Producción:\n")
+
+                for clave, valor in pieza["produccion"].items():
+                    f.write(f"  {clave}: {valor}\n")
+
+                f.write("Estación:\n")
+
+                for clave, valor in pieza["estacion"].items():
+                    f.write(f"  {clave}: {valor}\n")
+
+            f.write("--------------------------------\n")
+
+        print("Informe guardado en informe.txt.")
+
+    except OSError as e:
+        print("Error al exportar el informe:", e)
+
 
 
 def fn_cuestionario_none():
