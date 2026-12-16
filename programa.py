@@ -105,6 +105,7 @@ def fn_exportar_informe_none(piezas):
 
 
 def fn_cuestionario_none():
+    """ejecuta un cuestionario sobre el control de piezas y muestra la nota final"""
     preguntas = [
         {
             "pregunta": "¿Debe ser único el ID de una pieza?",
