@@ -38,7 +38,33 @@ def fn_editar_pieza_none(piezas):
 
 
 def fn_resumen_produccion_none(piezas):
-    pass
+    aptas = set()
+    marcadas = set()
+    todas = set()
+    operadores = {}
+
+    for pieza in piezas:
+        todas.add(pieza["id"])
+
+        if pieza["calidad"]["aptitud"] == "apta":
+            aptas.add(pieza["id"])
+
+        if pieza["calidad"]["marcaje"] == "correcto":
+            marcadas.add(pieza["id"])
+
+        operador = pieza["produccion"]["operador"]
+        operadores[operador] = operadores.get(operador, 0) + 1
+
+    correctas = aptas.intersection(marcadas)
+    pendientes = todas.difference(correctas)
+
+    print("Total de piezas:", len(todas))
+    print("Piezas que superan ambos controles:", len(correctas))
+    print("Piezas que no superan ambos controles:", len(pendientes))
+
+    for operador, cantidad in operadores.items():
+        print(operador, ":", cantidad, "piezas")
+
 
 
 def fn_exportar_informe_none(piezas):
