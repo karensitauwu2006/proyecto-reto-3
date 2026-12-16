@@ -69,6 +69,7 @@ def fn_resumen_produccion_none(piezas):
 
 
 def fn_exportar_informe_none(piezas):
+    """exporta un informe detallado de las piezas al archivo informe.txt"""
     try:
         with open("informe.txt", "w", encoding="utf-8") as f:
             f.write("KBYTE SL - INFORME DE PRODUCCIÓN\n")
