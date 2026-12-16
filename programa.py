@@ -1,14 +1,14 @@
 import json
 
-PIEZAS_FILE = "piezas.json"
+PIEZAS_FILE_STR = "piezas.json"
 
 
-def fn_leer_datos_list():
+def fn_LeerDatos_list():
     """lee el json y devuelve la lista de piezas (o None si algo falla)"""
     # intento leer el archivo json de las piezas
     try:
         # abro el archivo en modo lectura
-        with open(PIEZAS_FILE, "r", encoding="utf-8") as f:
+        with open(PIEZAS_FILE_STR, "r", encoding="utf-8") as f:
             datos = json.load(f)
             # compruebo que lo que hay dentro es una lista
             if isinstance(datos, list):
@@ -30,13 +30,13 @@ def fn_leer_datos_list():
     return None
 
 
-def fn_guardar_datos_bool(piezas):
+def fn_GuardarDatos_bool(piezas_list):
     """guarda las piezas en el json y devuelve True si ha ido bien"""
     try:
         # abro el archivo en modo escritura (se borra lo que había y se guarda lo nuevo)
-        with open(PIEZAS_FILE, "w", encoding="utf-8") as f:
+        with open(PIEZAS_FILE_STR, "w", encoding="utf-8") as f:
             # indent=4 para que quede ordenado y ensure_ascii=False para que salgan bien las tildes
-            json.dump(piezas, f, indent=4, ensure_ascii=False)
+            json.dump(piezas_list, f, indent=4, ensure_ascii=False)
         print("Información guardada.")
         return True
     except OSError as e:
@@ -44,88 +44,90 @@ def fn_guardar_datos_bool(piezas):
         return False
 
 
-def fn_buscar_id_dict(piezas, id_pieza):
+def fn_BuscarId_dict(piezas_list, id_pieza_str):
     """busca una pieza por su id y la devuelve (o None si no está)"""
     # recorro todas las piezas una por una
-    for pieza in piezas:
+    for pieza_dict in piezas_list:
         # si el id de la pieza coincide con el que busco, la devuelvo
-        if pieza.get("id") == id_pieza:
-            return pieza
+        if pieza_dict.get("id") == id_pieza_str:
+            return pieza_dict
     # si no la encuentro devuelvo None
     return None
 
 
-def fn_anadir_pieza_none(piezas):
-    id_pieza = input("ID de la pieza: ").strip()
-    for pieza in piezas:
-        if str(pieza["id"]).lower() == id_pieza.lower():
+def fn_AnadirPieza_none(piezas_list):
+    id_pieza_str = input("ID de la pieza: ").strip()
+    for pieza_dict in piezas_list:
+        if str(pieza_dict["id"]).lower() == id_pieza_str.lower():
             print("Ya existe una pieza con ese ID")
             return
-    nombre = input("Nombre de la pieza: ").strip()
+    nombre_str = input("Nombre de la pieza: ").strip()
     try:
-        cantidad = int(input("Cantidad: "))
-        precio = float(input("Precio: "))
+        cantidad_int = int(input("Cantidad: "))
+        precio_float = float(input("Precio: "))
     except ValueError:
         print("Error: la cantidad y el precio deben ser numeros")
         return
-    nueva_pieza = {
-        "id": id_pieza,
-        "nombre": nombre,
-        "cantidad": cantidad,
-        "precio": precio,
+    nueva_pieza_dict = {
+        "id": id_pieza_str,
+        "nombre": nombre_str,
+        "cantidad": cantidad_int,
+        "precio": precio_float,
     }
-    piezas.append(nueva_pieza)
+    piezas_list.append(nueva_pieza_dict)
     print("Pieza añadida correctamente")
 
-def fn_mostrar_pieza_none(pieza):
-    if not pieza:
+
+def fn_MostrarPieza_none(pieza_dict):
+    if not pieza_dict:
         print("No hay datos de la pieza")
         return
 
     print("------------------------")
-    print(f"ID: {pieza['id']}")
-    print(f"Nombre: {pieza['nombre']}")
-    print(f"Cantidad: {pieza['cantidad']}")
-    print(f"Precio: {pieza['precio']} €")
+    print(f"ID: {pieza_dict['id']}")
+    print(f"Nombre: {pieza_dict['nombre']}")
+    print(f"Cantidad: {pieza_dict['cantidad']}")
+    print(f"Precio: {pieza_dict['precio']} €")
     print("------------------------")
 
-def fn_buscar_pieza_none(piezas):
-    if not piezas:
+
+def fn_BuscarPieza_none(piezas_list):
+    if not piezas_list:
         print("No hay piezas registradas")
         return
 
-    buscar = input("Introduce el ID o nombre a buscar: ").strip().lower()
-    encontrada = False
+    buscar_str = input("Introduce el ID o nombre a buscar: ").strip().lower()
+    encontrada_bool = False
 
-    for pieza in piezas:
-        if str(pieza["id"]).lower() == buscar or buscar in pieza["nombre"].lower():
-            fn_mostrar_pieza_none(pieza)
-            encontrada = True
+    for pieza_dict in piezas_list:
+        if str(pieza_dict["id"]).lower() == buscar_str or buscar_str in pieza_dict["nombre"].lower():
+            fn_MostrarPieza_none(pieza_dict)
+            encontrada_bool = True
 
-    if not encontrada:
+    if not encontrada_bool:
         print("No se ha encontrado ninguna pieza")
 
-def fn_mostrar_piezas_none(piezas):
+
+def fn_MostrarPiezas_none(piezas_list):
     """
     Muestra por pantalla todas las piezas registradas.
 
     Si no hay piezas registradas, muestra un mensaje informativo.
 
     Args:
-        piezas (list): Lista de piezas que se desean mostrar.
+        piezas_list (list): Lista de piezas que se desean mostrar.
 
     Returns:
         None
     """
-    if not piezas:
+    if not piezas_list:
         print("No hay piezas registradas.")
 
-    for pieza in piezas:
-        fn_mostrar_pieza_none(pieza)
+    for pieza_dict in piezas_list:
+        fn_MostrarPieza_none(pieza_dict)
 
 
-
-def fn_borrar_pieza_none(piezas):
+def fn_BorrarPieza_none(piezas_list):
     """
     Elimina una pieza de la lista mediante su identificador.
 
@@ -135,27 +137,27 @@ def fn_borrar_pieza_none(piezas):
     informativo.
 
     Args:
-        piezas (list): Lista de piezas registradas.
+        piezas_list (list): Lista de piezas registradas.
 
     Returns:
         None
     """
-    id_pieza = input("ID de la pieza: ").strip().upper()
+    id_pieza_str = input("ID de la pieza: ").strip().upper()
 
-    pieza = fn_buscar_id_dict(piezas, id_pieza)
+    pieza_dict = fn_BuscarId_dict(piezas_list, id_pieza_str)
 
-    if pieza is None:
+    if pieza_dict is None:
         print("La pieza no existe.")
         return
 
-    if input("¿Eliminar " + pieza["nombre"] + "? (s/n): ").lower() == "s":
-        piezas.remove(pieza)
+    if input("¿Eliminar " + pieza_dict["nombre"] + "? (s/n): ").lower() == "s":
+        piezas_list.remove(pieza_dict)
         print("Pieza eliminada.")
     else:
         print("Operación cancelada.")
 
 
-def fn_editar_pieza_none(piezas):
+def fn_EditarPieza_none(piezas_list):
     """
     Elimina una pieza de la lista mediante su identificador.
 
@@ -165,83 +167,83 @@ def fn_editar_pieza_none(piezas):
     informativo.
 
     Args:
-        piezas (list): Lista de piezas registradas.
+        piezas_list (list): Lista de piezas registradas.
 
     Returns:
         None
     """
-    id_pieza = input("ID de la pieza: ").strip().upper()
-    pieza = fn_buscar_id_dict(piezas, id_pieza)
+    id_pieza_str = input("ID de la pieza: ").strip().upper()
+    pieza_dict = fn_BuscarId_dict(piezas_list, id_pieza_str)
 
-    if pieza is None:
+    if pieza_dict is None:
         print("La pieza no existe.")
         return
 
-    fn_mostrar_pieza_none(pieza)
+    fn_MostrarPieza_none(pieza_dict)
 
     print("1. Nombre y proceso")
     print("2. Calidad")
     print("3. Producción")
     print("4. Estación")
 
-    opcion = input("¿Qué deseas editar?: ")
+    opcion_str = input("¿Qué deseas editar?: ")
 
-    match opcion:
+    match opcion_str:
         case "1":
-            nombre = input("Nuevo nombre: ").strip()
-            proceso = input("Nuevo proceso: ").strip()
+            nombre_str = input("Nuevo nombre: ").strip()
+            proceso_str = input("Nuevo proceso: ").strip()
 
-            if "" in [nombre, proceso]:
+            if "" in [nombre_str, proceso_str]:
                 print("No puede haber campos vacíos.")
                 return
 
-            pieza["nombre"] = nombre
-            pieza["proceso"] = proceso
+            pieza_dict["nombre"] = nombre_str
+            pieza_dict["proceso"] = proceso_str
 
         case "2":
             try:
-                peso = int(input("Nuevo peso en gramos: "))
+                peso_int = int(input("Nuevo peso en gramos: "))
             except ValueError:
                 print("Introduce un número entero.")
                 return
 
-            aptitud = input("Aptitud (apta/no apta): ").lower()
-            marcaje = input("Marcaje (correcto/incorrecto): ").lower()
+            aptitud_str = input("Aptitud (apta/no apta): ").lower()
+            marcaje_str = input("Marcaje (correcto/incorrecto): ").lower()
 
             if (
-                peso <= 0
-                or aptitud not in ["apta", "no apta"]
-                or marcaje not in ["correcto", "incorrecto"]
+                peso_int <= 0
+                or aptitud_str not in ["apta", "no apta"]
+                or marcaje_str not in ["correcto", "incorrecto"]
             ):
                 print("Datos de calidad incorrectos.")
                 return
 
-            pieza["calidad"] = {
-                "peso_g": peso,
-                "aptitud": aptitud,
-                "marcaje": marcaje
+            pieza_dict["calidad"] = {
+                "peso_g": peso_int,
+                "aptitud": aptitud_str,
+                "marcaje": marcaje_str
             }
 
         case "3":
-            fecha = input("Nueva fecha: ").strip()
-            hora = input("Nueva hora: ").strip()
-            operador = input("Nuevo operador: ").strip()
+            fecha_str = input("Nueva fecha: ").strip()
+            hora_str = input("Nueva hora: ").strip()
+            operador_str = input("Nuevo operador: ").strip()
 
-            if "" in [fecha, hora, operador]:
+            if "" in [fecha_str, hora_str, operador_str]:
                 print("No puede haber campos vacíos.")
                 return
 
-            pieza["produccion"] = {
-                "fecha": fecha,
-                "hora": hora,
-                "operador": operador
+            pieza_dict["produccion"] = {
+                "fecha": fecha_str,
+                "hora": hora_str,
+                "operador": operador_str
             }
 
         case "4":
-            nombre = input("Nueva estación: ").strip()
-            estado = input("Estado (operativa/precaria/fuera de línea): ").lower()
+            nombre_str = input("Nueva estación: ").strip()
+            estado_str = input("Estado (operativa/precaria/fuera de línea): ").lower()
 
-            if nombre == "" or estado not in [
+            if nombre_str == "" or estado_str not in [
                 "operativa",
                 "precaria",
                 "fuera de línea",
@@ -249,9 +251,9 @@ def fn_editar_pieza_none(piezas):
                 print("Datos de estación incorrectos.")
                 return
 
-            pieza["estacion"] = {
-                "nombre": nombre,
-                "estado": estado
+            pieza_dict["estacion"] = {
+                "nombre": nombre_str,
+                "estado": estado_str
             }
 
         case _:
@@ -261,64 +263,62 @@ def fn_editar_pieza_none(piezas):
     print("Pieza modificada correctamente.")
 
 
-
-def fn_resumen_produccion_none(piezas):
+def fn_ResumenProduccion_none(piezas_list):
     """muestra un resumen de producción y control de calidad de las piezas"""
-    aptas = set()
-    marcadas = set()
-    todas = set()
-    operadores = {}
+    aptas_set = set()
+    marcadas_set = set()
+    todas_set = set()
+    operadores_dict = {}
 
-    for pieza in piezas:
-        todas.add(pieza["id"])
+    for pieza_dict in piezas_list:
+        todas_set.add(pieza_dict["id"])
 
-        if pieza["calidad"]["aptitud"] == "apta":
-            aptas.add(pieza["id"])
+        if pieza_dict["calidad"]["aptitud"] == "apta":
+            aptas_set.add(pieza_dict["id"])
 
-        if pieza["calidad"]["marcaje"] == "correcto":
-            marcadas.add(pieza["id"])
+        if pieza_dict["calidad"]["marcaje"] == "correcto":
+            marcadas_set.add(pieza_dict["id"])
 
-        operador = pieza["produccion"]["operador"]
-        operadores[operador] = operadores.get(operador, 0) + 1
+        operador_str = pieza_dict["produccion"]["operador"]
+        operadores_dict[operador_str] = operadores_dict.get(operador_str, 0) + 1
 
-    correctas = aptas.intersection(marcadas)
-    pendientes = todas.difference(correctas)
+    correctas_set = aptas_set.intersection(marcadas_set)
+    pendientes_set = todas_set.difference(correctas_set)
 
-    print("Total de piezas:", len(todas))
-    print("Piezas que superan ambos controles:", len(correctas))
-    print("Piezas que no superan ambos controles:", len(pendientes))
+    print("Total de piezas:", len(todas_set))
+    print("Piezas que superan ambos controles:", len(correctas_set))
+    print("Piezas que no superan ambos controles:", len(pendientes_set))
 
-    for operador, cantidad in operadores.items():
-        print(operador, ":", cantidad, "piezas")
+    for operador_str, cantidad_int in operadores_dict.items():
+        print(operador_str, ":", cantidad_int, "piezas")
 
 
-
-def fn_exportar_informe_none(piezas):
+def fn_ExportarInforme_none(piezas_list):
     """exporta un informe detallado de las piezas al archivo informe.txt"""
     try:
         with open("informe.txt", "w", encoding="utf-8") as f:
             f.write("KBYTE SL - INFORME DE PRODUCCIÓN\n")
-            f.write(f"Total de piezas: {len(piezas)}\n")
+            f.write(f"Total de piezas: {len(piezas_list)}\n")
 
-            for pieza in piezas:
+            for pieza_dict in piezas_list:
                 f.write("--------------------------------\n")
-                f.write(f"ID: {pieza['id']}\n")
-                f.write(f"Nombre: {pieza['nombre']}\n")
-                f.write(f"Proceso: {pieza['proceso']}\n")
+                f.write(f"ID: {pieza_dict['id']}\n")
+                f.write(f"Nombre: {pieza_dict['nombre']}\n")
+                f.write(f"Proceso: {pieza_dict['proceso']}\n")
                 f.write("Calidad:\n")
 
-                for clave, valor in pieza["calidad"].items():
-                    f.write(f"  {clave}: {valor}\n")
+                for clave_str, valor in pieza_dict["calidad"].items():
+                    f.write(f"  {clave_str}: {valor}\n")
 
                 f.write("Producción:\n")
 
-                for clave, valor in pieza["produccion"].items():
-                    f.write(f"  {clave}: {valor}\n")
+                for clave_str, valor in pieza_dict["produccion"].items():
+                    f.write(f"  {clave_str}: {valor}\n")
 
                 f.write("Estación:\n")
 
-                for clave, valor in pieza["estacion"].items():
-                    f.write(f"  {clave}: {valor}\n")
+                for clave_str, valor in pieza_dict["estacion"].items():
+                    f.write(f"  {clave_str}: {valor}\n")
 
             f.write("--------------------------------\n")
 
@@ -328,10 +328,9 @@ def fn_exportar_informe_none(piezas):
         print("Error al exportar el informe:", e)
 
 
-
-def fn_cuestionario_none():
+def fn_Cuestionario_none():
     """ejecuta un cuestionario sobre el control de piezas y muestra la nota final"""
-    preguntas = [
+    preguntas_list = [
         {
             "pregunta": "¿Debe ser único el ID de una pieza?",
             "respuesta": "s",
@@ -349,27 +348,26 @@ def fn_cuestionario_none():
         },
     ]
 
-    aciertos = 0
+    aciertos_int = 0
 
-    for pregunta in preguntas:
-        print(pregunta["pregunta"])
-        respuesta = input("(s/n): ").lower()
+    for pregunta_dict in preguntas_list:
+        print(pregunta_dict["pregunta"])
+        respuesta_str = input("(s/n): ").lower()
 
-        while respuesta not in ["s", "n"]:
-            respuesta = input("Introduce s o n: ").lower()
+        while respuesta_str not in ["s", "n"]:
+            respuesta_str = input("Introduce s o n: ").lower()
 
-        if respuesta == pregunta["respuesta"]:
+        if respuesta_str == pregunta_dict["respuesta"]:
             print("Correcto.")
-            aciertos += 1
+            aciertos_int += 1
         else:
-            print("Incorrecto.", pregunta["explicacion"])
+            print("Incorrecto.", pregunta_dict["explicacion"])
 
-    nota = aciertos * 10 / len(preguntas)
-    print("Nota final:", round(nota, 2))
+    nota_float = aciertos_int * 10 / len(preguntas_list)
+    print("Nota final:", round(nota_float, 2))
 
 
-
-archivo_leido_list = fn_leer_datos_list()
+archivo_leido_list = fn_LeerDatos_list()
 
 while archivo_leido_list is not None:
     print("\nKBYTE SL - CONTROL DE PIEZAS")
@@ -383,28 +381,28 @@ while archivo_leido_list is not None:
     print("8. Exportar informe")
     print("9. Cuestionario")
 
-    opcion = input("Introduce una opción: ")
+    opcion_str = input("Introduce una opción: ")
 
-    match opcion:
+    match opcion_str:
         case "1":
-            fn_anadir_pieza_none(archivo_leido_list)
+            fn_AnadirPieza_none(archivo_leido_list)
         case "2":
-            fn_borrar_pieza_none(archivo_leido_list)
+            fn_BorrarPieza_none(archivo_leido_list)
         case "3":
-            fn_buscar_pieza_none(archivo_leido_list)
+            fn_BuscarPieza_none(archivo_leido_list)
         case "4":
-            fn_editar_pieza_none(archivo_leido_list)
+            fn_EditarPieza_none(archivo_leido_list)
         case "5":
-            fn_mostrar_piezas_none(archivo_leido_list)
+            fn_MostrarPiezas_none(archivo_leido_list)
         case "6":
-            if fn_guardar_datos_bool(archivo_leido_list):
+            if fn_GuardarDatos_bool(archivo_leido_list):
                 print("Hasta luego.")
                 break
         case "7":
-            fn_resumen_produccion_none(archivo_leido_list)
+            fn_ResumenProduccion_none(archivo_leido_list)
         case "8":
-            fn_exportar_informe_none(archivo_leido_list)
+            fn_ExportarInforme_none(archivo_leido_list)
         case "9":
-            fn_cuestionario_none()
+            fn_Cuestionario_none()
         case _:
             print("Esa no es una opción válida.")
