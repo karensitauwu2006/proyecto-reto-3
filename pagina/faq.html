@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="faq.js" defer></script>
+  </head>
+
+  <body>
+    <header>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="animation.html">Empresa</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="faq info">
+      <h1>Frequently Asked Questions</h1>
+
+      <details name="faq">
+        <summary>
+          How do I request access rights to the shared drive and project
+          repository?
+        </summary>
+        <p>
+          You can request access through our internal portal to get your login
+          credentials. First, log in with your student or team account. Next,
+          select the DAM 1 repository and enter your role. Finally, click
+          "Submit" so that the communication team can assign your permission
+          quickly.
+        </p>
+      </details>
+
+      <details name="faq">
+        <summary>
+          Which channel should I use for urgent issues versus general questions?
+        </summary>
+        <p>
+          You can use the dedicated #urgent-help channel for critical problems
+          and the internal portal for general questions. If there is a system
+          outage or a technical glitch blocking your work, tag @support in
+          #urgent-help in order to escalate the issue right away.
+        </p>
+      </details>
+
+      <details name="faq">
+        <summary>
+          How do I submit a ticket if I find a bug on the website?
+        </summary>
+        <p>
+          You can submit a ticket directly in our ticketing system. First, open
+          the "New Incident" form and choose a priority level. Then, attach a
+          screenshot or a log file so that we can reproduce the error. If the
+          issue is not urgent, check the "Known Issues" tab first before opening
+          a new request.
+        </p>
+      </details>
+
+      <details name="faq">
+        <summary>
+          How long does it usually take to get a response or see my request in
+          progress?
+        </summary>
+        <p>
+          We usually reply within 24 hours for standard requests and mark new
+          tickets as "pending" until a member of the team takes them "in
+          progress". If you do not receive a reply within 24 hours, send a
+          follow-up message in your thread so that we keep you in the loop.
+        </p>
+      </details>
+
+      <details name="faq">
+        <summary>
+          Where can I check the status and estimated time of arrival (ETA) of my
+          support ticket?
+        </summary>
+        <p>
+          You can check the status of your request anytime inside your ticketing
+          system dashboard. Log in to your account, open "My Tickets," and look
+          at the status column to see if your issue is pending, in progress, or
+          resolved, along with its turnaround time or ETA.
+        </p>
+      </details>
+    </div>
+
+    <div class="form info">
+      <h1>Customer Support Form</h1>
+
+      <form method="post">
+        <div class="name-row">
+          <div class="row">
+            <label for="firstname">First name</label>
+            <input type="text" id="firstname" name="firstname" required />
+          </div>
+
+          <div class="row">
+            <label for="lastname">Last name</label>
+            <input type="text" id="lastname" name="lastname" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+
+        <div class="row">
+          <label for="country">Country</label>
+          <input type="text" id="country" name="country" required />
+        </div>
+
+        <div class="row">
+          <label for="company">Company or factory</label>
+          <input type="text" id="company" name="company" />
+        </div>
+
+        <div class="row">
+          <label for="type">Type of request</label>
+          <select id="type" name="type" required>
+            <option value="">Select an option</option>
+            <option value="question">General question</option>
+            <option value="complaint">Complaint</option>
+            <option value="request">Service request</option>
+            <option value="technical">Technical issue</option>
+            <option value="suggestion">Suggestion</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label for="priority">Priority</label>
+          <select id="priority" name="priority">
+            <option value="low">Low</option>
+            <option value="normal" selected>Normal</option>
+            <option value="high">High</option>
+            <option value="urgent">Urgent</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" required />
+        </div>
+
+        <div class="row">
+          <label for="message">Describe your request</label>
+          <textarea id="message" name="message" rows="6" required></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Send</button>
+          <button type="reset">Reset</button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
