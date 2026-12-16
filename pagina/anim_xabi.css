@@ -1,0 +1,30 @@
+.box {
+  padding: 100px 40px 20px 40px;
+  text-align: center;
+}
+
+.circulo {
+  width: 40px;
+  height: 40px;
+  background: red;
+  border-radius: 50%;
+  display: inline-block;
+  position: relative;
+  animation: rebotar 1s infinite alternate;
+}
+
+.suelo {
+  width: 200px;
+  height: 10px;
+  background: black;
+  margin: auto;
+}
+
+@keyframes rebotar {
+  from {
+    top: -80px;
+  }
+  to {
+    top: 4px;
+  }
+}
